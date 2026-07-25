@@ -3,7 +3,10 @@ const router = express.Router();
 
 const { protect, authorize } = require("../middleware/auth.middleware");
 const upload = require("../middleware/upload.middleware");
-const { uploadReport } = require("../controllers/report.controller");
+const {
+  uploadReport,
+  getMyReports,
+} = require("../controllers/report.controller");
 
 router.post(
   "/upload",
@@ -12,5 +15,10 @@ router.post(
   upload.single("report"),
   uploadReport
 );
-
+router.get(
+  "/my",
+  protect,
+  authorize("patient"),
+  getMyReports
+);
 module.exports = router;

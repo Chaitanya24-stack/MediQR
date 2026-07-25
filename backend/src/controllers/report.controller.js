@@ -27,7 +27,25 @@ const uploadReport = async (req, res) => {
     });
   }
 };
+const getMyReports = async (req, res) => {
+  try {
+    const reports = await reportService.getMyReports(req.user._id);
+
+    res.status(200).json({
+      success: true,
+      data: reports,
+    });
+
+  } catch (error) {
+    res.status(404).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 
 module.exports = {
   uploadReport,
+  getMyReports,
 };
+

@@ -1,12 +1,10 @@
 const QRCode = require("qrcode");
 
-const generateQRCode = async (token) => {
-  const qrData = `${process.env.APP_URL}/api/qr/scan/${token}`;
-
-  const qrImage = await QRCode.toDataURL(qrData);
+const generateQRCode = async (data) => {
+  const qrImage = await QRCode.toDataURL(data);
 
   return {
-    qrData,
+    qrData: data,
     qrImage,
   };
 };

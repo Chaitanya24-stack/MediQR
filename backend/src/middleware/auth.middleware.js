@@ -46,6 +46,10 @@ const protect = async (req, res, next) => {
 // Role-based Authorization
 const authorize = (...roles) => {
   return (req, res, next) => {
+
+    console.log("Logged in role:", req.user.role);
+    console.log("Allowed roles:", roles);
+
     if (!roles.includes(req.user.role)) {
       return res.status(403).json({
         success: false,

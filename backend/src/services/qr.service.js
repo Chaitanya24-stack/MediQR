@@ -14,7 +14,9 @@ const generatePatientQR = async (userId) => {
     patient.qrToken = generateQrToken();
   }
 
-  const qr = await generateQRCode(patient.qrToken);
+  const publicUrl = `https://ashamedly-immigrational-brigitte.ngrok-free.dev/api/qr/public/${patient.qrToken}`;
+
+const qr = await generateQRCode(publicUrl);
 
   patient.qrCode = qr.qrImage;
   patient.qrGeneratedAt = new Date();

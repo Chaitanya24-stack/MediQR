@@ -49,7 +49,7 @@ bloodBanks.forEach((bank) => {
         address: bank.address,
         phone: bank.phone,
         availableUnits: bank.inventory[bloodGroup] || 0,
-        distance: distance.toFixed(2) + " km",
+        distance: Number(distance.toFixed(2)),
       };
     })
     .filter((bank) => bank.availableUnits > 0)

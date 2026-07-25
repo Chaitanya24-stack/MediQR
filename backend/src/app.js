@@ -9,6 +9,7 @@ const patientRoutes = require("./routes/patient.routes");
 const qrRoutes = require("./routes/qr.routes");
 const bloodRoutes = require("./routes/blood.routes");
 const reportRoutes = require("./routes/report.routes");
+const aiRoutes = require("./routes/ai.routes");
 const app = express();
 
 // Middlewares
@@ -36,4 +37,5 @@ app.use("/api/patient", patientRoutes);
 app.use("/api/qr", qrRoutes);
 app.use("/api/blood", bloodRoutes);
 app.use("/api/report", reportRoutes);
+app.use("/api/ai", aiRoutes);
 module.exports = app;

@@ -39,8 +39,45 @@ const scanQR = async (req, res) => {
     });
   }
 };
+const Patient = require("../models/Patient");
+
+const publicScanQR = async (req, res) => {
+  try {
+    const patient = await Patient.findOne({
+      qrToken: req.params.token,
+    }).populate("user", "name");
+
+    if (!patient) {
+      return res.status(404).json({
+        success: false,
+        message: "Patient not found.",
+      });
+    }
+
+    res.json({
+      success: true,
+      data: {
+        name: patient.user?.name,
+        bloodGroup: patient.bloodGroup,
+        allergies: patient.allergies,
+        emergencyContacts: patient.emergencyContacts,
+      },
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message,
+    });
+  }
+};
 
 module.exports = {
   generateQR,
   scanQR,
+};
+module.exports = {
+  generateQR,
+  scanQR,
+  publicScanQR,
 };

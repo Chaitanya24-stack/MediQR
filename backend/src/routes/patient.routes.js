@@ -38,4 +38,10 @@ router.put(
   protect,
   updateLocation
 );
+router.get("/test", (req, res) => {
+  res.json({
+    success: true,
+    message: "Patient route working"
+  });
+});
 module.exports = router;
